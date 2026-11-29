@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-paper: #FAFAF9;
+    --bg-surface: #FFFFFF;
+    --ink-text: #18181B;
+    --ink-muted: #52525B;
+    --ink-edge: #14261D;
+    --accent-terracotta: #E8722C;
+    --accent-terracotta-hover: #D4611F;
+    --focus-blue: #2563EB;
+    --ease-expo-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-text);
+    background-color: var(--bg-paper);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #FAFAF9;
+    background-image:
+      linear-gradient(to right, rgba(20, 38, 29, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 38, 29, 0.045) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: #18181B;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 3px solid #2563EB;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+}
+
+.font-body {
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+}
+
+/* Everyday Elegance Hard Offset Shadows (3 elevation levels max) */
+.shadow-level-1 {
+  box-shadow: 2px 2px 0 #14261D;
+}
+
+.shadow-level-2 {
+  box-shadow: 5px 5px 0 #14261D;
+}
+
+.shadow-level-3 {
+  box-shadow: 9px 9px 0 #14261D;
+}
+
+/* Hover Lift & Active Press Sink micro-interactions */
+.interactive-card {
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.interactive-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #14261D;
+}
+
+.interactive-card:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #14261D;
+}
+
+.interactive-btn {
+  transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.interactive-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #14261D;
+}
+
+.interactive-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #14261D;
+}
+
+/* Entrance animation: rise 16px, ease-out, opacity & transform only */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: riseIn 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Checkmark draw-in for success states */
+@keyframes drawCheck {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-check-draw {
+  stroke-dasharray: 32;
+  stroke-dashoffset: 32;
+  animation: drawCheck 300ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  @keyframes riseIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .interactive-card,
+  .interactive-btn {
+    transition: opacity 150ms ease, background-color 150ms ease;
+  }
+  .interactive-card:hover,
+  .interactive-card:active,
+  .interactive-btn:hover,
+  .interactive-btn:active {
+    transform: none;
+  }
+}
